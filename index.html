@@ -1,894 +1,771 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bảng Thực Đơn Căng Tin Trường Học</title>
-  <style>
-    :root {
-      --bg: #fdf8f3;
-      --surface: #ffffff;
-      --primary: #d94e1f;
-      --primary-dark: #b83d14;
-      --primary-soft: #fff1e6;
-      --accent: #2d6a4f;
-      --accent-soft: #e2ece9;
-      --warning: #d97706;
-      --warning-soft: #fef3c7;
-      --danger: #dc2626;
-      --danger-soft: #fee2e2;
-      --text: #1f2937;
-      --text-muted: #6b7280;
-      --border: #f0dec8;
-      --shadow: 0 6px 20px rgba(180, 83, 9, 0.08);
-      --radius: 16px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      padding: 20px 16px 48px;
-    }
-
-    .container {
-      max-width: 1220px;
-      margin: 0 auto;
-    }
-
-    /* Top Control Header */
-    .toolbar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 22px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 22px;
-    }
-
-    .toolbar-left h1 {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--primary);
-    }
-
-    .toolbar-left p {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-    }
-
-    .toolbar-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .btn {
-      border: none;
-      border-radius: 10px;
-      padding: 10px 16px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.16s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: inherit;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-      transform: translateY(-1px);
-    }
-
-    .btn-success {
-      background: var(--accent);
-      color: #ffffff;
-    }
-
-    .btn-success:hover {
-      background: #1b4332;
-      transform: translateY(-1px);
-    }
-
-    .btn-outline {
-      background: #ffffff;
-      color: var(--text);
-      border: 1px solid #d1d5db;
-    }
-
-    .btn-outline:hover {
-      background: #f9fafb;
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .btn-edit {
-      background: var(--warning-soft);
-      color: var(--warning);
-      padding: 6px 12px;
-      font-size: 0.82rem;
-      border-radius: 8px;
-    }
-
-    .btn-edit:hover {
-      background: #fde68a;
-    }
-
-    .btn-delete {
-      background: var(--danger-soft);
-      color: var(--danger);
-      padding: 6px 12px;
-      font-size: 0.82rem;
-      border-radius: 8px;
-    }
-
-    .btn-delete:hover {
-      background: #fecaca;
-    }
-
-    .select-sort {
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: 1px solid #d1d5db;
-      font-size: 0.9rem;
-      font-family: inherit;
-      background: #ffffff;
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    /* Layout Grid */
-    .workspace {
-      display: grid;
-      grid-template-columns: 350px 1fr;
-      gap: 22px;
-      align-items: start;
-    }
-
-    @media (max-width: 920px) {
-      .workspace {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Form Panel */
-    .form-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-      position: sticky;
-      top: 16px;
-    }
-
-    .form-title {
-      font-size: 1.08rem;
-      font-weight: 700;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .badge-mode {
-      font-size: 0.75rem;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-weight: 700;
-    }
-
-    .badge-mode.editing {
-      background: var(--warning-soft);
-      color: var(--warning);
-    }
-
-    .form-group {
-      margin-bottom: 13px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 5px;
-      color: #374151;
-    }
-
-    .form-control {
-      width: 100%;
-      padding: 9px 12px;
-      border: 1px solid #d1d5db;
-      border-radius: 9px;
-      font-size: 0.92rem;
-      font-family: inherit;
-      background: #ffffff;
-    }
-
-    .form-control:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(217, 78, 31, 0.14);
-    }
-
-    .img-preview-box {
-      margin-top: 8px;
-      width: 100%;
-      height: 135px;
-      border-radius: 10px;
-      border: 1px dashed #cbd5e1;
-      background: #f8fafc;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      color: var(--text-muted);
-      font-size: 0.84rem;
-    }
-
-    .img-preview-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .form-btns {
-      display: flex;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    /* Menu Board Preview (Export Target) */
-    .menu-board {
-      background: #fff8f0;
-      border: 2px solid #f0dec8;
-      border-radius: 22px;
-      padding: 26px;
-      box-shadow: var(--shadow);
-    }
-
-    .menu-banner {
-      background: linear-gradient(135deg, #d94e1f 0%, #ea580c 100%);
-      color: #ffffff;
-      border-radius: 18px;
-      padding: 22px 20px;
-      text-align: center;
-      margin-bottom: 22px;
-    }
-
-    .menu-banner h2 {
-      font-size: 1.75rem;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      margin-bottom: 4px;
-    }
-
-    .menu-banner p {
-      font-size: 0.92rem;
-      color: #ffedd5;
-    }
-
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 18px;
-    }
-
-    .dish-card {
-      background: #ffffff;
-      border: 1px solid #f0dec8;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 4px 10px rgba(217, 78, 31, 0.06);
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.16s ease;
-    }
-
-    .dish-card:hover {
-      transform: translateY(-2px);
-    }
-
-    .dish-thumb {
-      width: 100%;
-      height: 160px;
-      background: #fff1e6;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .dish-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .dish-tag {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: rgba(217, 78, 31, 0.92);
-      color: #ffffff;
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
-    .dish-body {
-      padding: 14px 16px 16px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .dish-name {
-      font-size: 1.04rem;
-      font-weight: 700;
-      color: #1f2937;
-      margin-bottom: 6px;
-    }
-
-    .dish-price {
-      font-size: 1.18rem;
-      font-weight: 800;
-      color: #d94e1f;
-      margin-bottom: 12px;
-    }
-
-    .dish-actions {
-      display: flex;
-      gap: 8px;
-      padding-top: 10px;
-      border-top: 1px dashed #e5e7eb;
-    }
-
-    .dish-actions .btn {
-      flex: 1;
-      justify-content: center;
-    }
-
-    .menu-footer {
-      margin-top: 22px;
-      text-align: center;
-      font-size: 0.86rem;
-      color: #6b7280;
-      font-weight: 500;
-    }
-
-    .empty-msg {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 36px;
-      color: var(--text-muted);
-      background: #ffffff;
-      border-radius: 14px;
-      border: 1px dashed #d1d5db;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PyKeep - Quản lý ghi chú cá nhân</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+    <style>
+        .note-card { transition: box-shadow 0.2s ease, transform 0.1s ease; }
+        .note-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+        .sortable-ghost { opacity: 0.4; border: 2px dashed #f59e0b; }
+    </style>
 </head>
-<body>
-  <div class="container">
-    <!-- Top Control Bar -->
-    <div class="toolbar">
-      <div class="toolbar-left">
-        <h1>Quản Lý Thực Đơn Căng Tin</h1>
-        <p>Thêm, sửa, xóa món ăn, sắp xếp theo giá và xuất bảng thực đơn ra ảnh PNG chất lượng cao</p>
-      </div>
-      <div class="toolbar-actions">
-        <select id="sortSelect" class="select-sort" onchange="renderMenu()">
-          <option value="DEFAULT">Sắp xếp: Mặc định</option>
-          <option value="PRICE_ASC">Giá: Thấp → Cao</option>
-          <option value="PRICE_DESC">Giá: Cao → Thấp</option>
-        </select>
-        <button class="btn btn-outline" onclick="resetSampleMenu()">Khôi phục thực đơn mẫu</button>
-        <button class="btn btn-success" onclick="exportMenuToPNG()">Tải bảng thực đơn (PNG)</button>
-      </div>
+<body class="bg-gray-50 text-gray-800 min-h-screen">
+
+    <!-- MÀN HÌNH ĐĂNG NHẬP / ĐĂNG KÝ -->
+    <div id="auth-screen" class="fixed inset-0 bg-gray-100 flex items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-8">
+            <div class="flex items-center justify-center gap-3 mb-6">
+                <div class="w-10 h-10 bg-amber-400 rounded-xl flex items-center justify-center text-white text-xl shadow">
+                    <i class="fa-solid fa-lightbulb"></i>
+                </div>
+                <h1 class="text-2xl font-bold text-gray-800">PyKeep Notes</h1>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex border-b mb-6">
+                <button id="tab-login" onclick="switchAuthTab('login')" class="flex-1 py-2 font-semibold border-b-2 border-amber-500 text-amber-600">Đăng nhập</button>
+                <button id="tab-register" onclick="switchAuthTab('register')" class="flex-1 py-2 font-semibold text-gray-500">Đăng ký</button>
+            </div>
+
+            <form id="auth-form" onsubmit="handleAuth(event)" class="space-y-4">
+                <div id="name-field" class="hidden">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Tên hiển thị</label>
+                    <input type="text" id="auth-name" class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-amber-400 outline-none" placeholder="Nguyễn Văn A">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                    <input type="email" id="auth-email" required class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-amber-400 outline-none" placeholder="you@example.com">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Mật khẩu</label>
+                    <input type="password" id="auth-password" required class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-amber-400 outline-none" placeholder="••••••••">
+                </div>
+
+                <div id="remember-box" class="flex items-center justify-between text-sm">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" id="remember-me" class="rounded text-amber-500 focus:ring-amber-400">
+                        <span>Ghi nhớ mật khẩu</span>
+                    </label>
+                </div>
+
+                <p id="auth-error" class="text-red-500 text-sm hidden"></p>
+
+                <button type="submit" id="auth-submit-btn" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-semibold py-2.5 rounded-lg transition">
+                    Đăng nhập
+                </button>
+            </form>
+
+            <div class="my-5 flex items-center gap-3 text-gray-400 text-sm">
+                <div class="flex-1 h-px bg-gray-200"></div>
+                <span>hoặc</span>
+                <div class="flex-1 h-px bg-gray-200"></div>
+            </div>
+
+            <!-- Đăng nhập Google -->
+            <button onclick="openGoogleMockModal()" class="w-full border border-gray-300 hover:bg-gray-50 py-2.5 rounded-lg flex items-center justify-center gap-3 font-medium transition">
+                <img src="https://www.svgrepo.com/show/475656/google-color.svg" class="w-5 h-5" alt="Google">
+                <span>Tiếp tục với Google</span>
+            </button>
+        </div>
     </div>
 
-    <div class="workspace">
-      <!-- Left: Add / Edit Form -->
-      <aside class="form-panel">
-        <div class="form-title">
-          <span id="formHeading">Thêm Món Mới</span>
-          <span id="modeBadge" class="badge-mode">Chế độ thêm</span>
+    <!-- MODAL GIẢ LẬP CHỌN TÀI KHOẢN GOOGLE -->
+    <div id="google-modal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-xl max-w-sm w-full p-6 shadow-2xl">
+            <h3 class="text-lg font-bold mb-1">Đăng nhập bằng Google</h3>
+            <p class="text-xs text-gray-500 mb-4">Nhập email Google của bạn để đăng nhập nhanh (hoặc tích hợp Google OAuth Client ID tại backend).</p>
+            <input type="email" id="google-email-input" placeholder="example@gmail.com" class="w-full px-3 py-2 border rounded-lg mb-3 outline-none focus:ring-2 focus:ring-blue-500">
+            <input type="text" id="google-name-input" placeholder="Tên của bạn" class="w-full px-3 py-2 border rounded-lg mb-4 outline-none focus:ring-2 focus:ring-blue-500">
+            <div class="flex justify-end gap-2">
+                <button onclick="closeGoogleMockModal()" class="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg">Hủy</button>
+                <button onclick="submitGoogleLogin()" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">Xác nhận</button>
+            </div>
         </div>
-        <form id="dishForm">
-          <input type="hidden" id="editDishId" value="" />
-
-          <div class="form-group">
-            <label for="dishName">Tên món ăn *</label>
-            <input type="text" id="dishName" class="form-control" placeholder="VD: Cơm Tấm Sườn Bì Chả" required />
-          </div>
-
-          <div class="form-group">
-            <label for="dishPrice">Giá bán (VNĐ) *</label>
-            <input type="number" id="dishPrice" class="form-control" min="1000" step="500" placeholder="VD: 35000" required />
-          </div>
-
-          <div class="form-group">
-            <label for="dishTag">Nhãn phân loại</label>
-            <input type="text" id="dishTag" class="form-control" placeholder="VD: Món chính, Đồ uống..." value="Món ngon" />
-          </div>
-
-          <div class="form-group">
-            <label for="dishImageFile">Chọn ảnh từ máy tính</label>
-            <input type="file" id="dishImageFile" class="form-control" accept="image/*" onchange="handleFileUpload(event)" />
-          </div>
-
-          <div class="form-group">
-            <label for="dishImageUrl">Hoặc dán đường dẫn ảnh (URL)</label>
-            <input type="text" id="dishImageUrl" class="form-control" placeholder="https://... hoặc tự động tạo ảnh minh họa" oninput="handleUrlPreview()" />
-          </div>
-
-          <div class="img-preview-box" id="imgPreviewBox">
-            <span>Xem trước hình ảnh món ăn</span>
-          </div>
-
-          <div class="form-btns">
-            <button type="submit" class="btn btn-primary" id="submitBtn" style="flex: 1; justify-content: center;">
-              + Thêm vào thực đơn
-            </button>
-            <button type="button" class="btn btn-outline" id="cancelEditBtn" style="display: none;" onclick="cancelEdit()">
-              Hủy
-            </button>
-          </div>
-        </form>
-      </aside>
-
-      <!-- Right: Menu Display Board -->
-      <main class="menu-board" id="menuBoard">
-        <div class="menu-banner">
-          <h2>THỰC ĐƠN CĂNG TIN HÔM NAY</h2>
-          <p>Tươi ngon mỗi ngày • An toàn vệ sinh thực phẩm • Phục vụ tận tâm</p>
-        </div>
-
-        <div class="menu-grid" id="menuGrid"></div>
-
-        <div class="menu-footer" id="menuFooter">
-          Căng Tin Trường Học • Chúc Quý Khách Ngon Miệng!
-        </div>
-      </main>
     </div>
-  </div>
 
-  <script>
-    const STORAGE_KEY = "canteen_menu_v1";
-    let uploadedBase64 = "";
-
-    // Generate clean SVG data-URI food illustrations so default items always have crisp offline images
-    function makeFoodIllustration(label, bg1, bg2, accent) {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320">
-        <defs>
-          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="${bg1}"/>
-            <stop offset="100%" stop-color="${bg2}"/>
-          </linearGradient>
-        </defs>
-        <rect width="480" height="320" fill="url(#g)"/>
-        <circle cx="240" cy="150" r="88" fill="#ffffff" stroke="${accent}" stroke-width="8"/>
-        <circle cx="240" cy="150" r="68" fill="${bg1}" opacity="0.55"/>
-        <text x="240" y="156" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="${accent}" text-anchor="middle">${label}</text>
-      </svg>`;
-      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-    }
-
-    const SAMPLE_DISHES = [
-      {
-        id: "d-1",
-        name: "Cơm Tấm Sườn Bì Chả",
-        price: 35000,
-        tag: "Món chính",
-        image: makeFoodIllustration("CƠM TẤM", "#fde2e4", "#fad2e1", "#c9184a")
-      },
-      {
-        id: "d-2",
-        name: "Phở Bò Tái Nạm",
-        price: 40000,
-        tag: "Món nước",
-        image: makeFoodIllustration("PHỞ BÒ", "#fff1e6", "#ffd7ba", "#d94e1f")
-      },
-      {
-        id: "d-3",
-        name: "Bún Chả Hà Nội",
-        price: 35000,
-        tag: "Đặc sản",
-        image: makeFoodIllustration("BÚN CHẢ", "#e2ece9", "#bee1e6", "#2d6a4f")
-      },
-      {
-        id: "d-4",
-        name: "Bánh Mì Thịt Nướng",
-        price: 20000,
-        tag: "Ăn nhanh",
-        image: makeFoodIllustration("BÁNH MÌ", "#faedcd", "#fefae0", "#bc6c25")
-      },
-      {
-        id: "d-5",
-        name: "Cơm Gà Xối Mỡ",
-        price: 38000,
-        tag: "Bán chạy",
-        image: makeFoodIllustration("CƠM GÀ", "#eae4e9", "#dfe7fd", "#5e548e")
-      },
-      {
-        id: "d-6",
-        name: "Trà Đào Cam Sả",
-        price: 15000,
-        tag: "Đồ uống",
-        image: makeFoodIllustration("TRÀ ĐÀO", "#d8f3dc", "#b7e4c7", "#1b4332")
-      }
-    ];
-
-    let dishes = loadDishes();
-
-    function loadDishes() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-        }
-      } catch (e) {
-        console.error(e);
-      }
-      saveDishes(SAMPLE_DISHES);
-      return [...SAMPLE_DISHES];
-    }
-
-    function saveDishes(list = dishes) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-    }
-
-    function resetSampleMenu() {
-      if (confirm("Khôi phục thực đơn mẫu gồm 6 món ban đầu?")) {
-        dishes = [...SAMPLE_DISHES];
-        saveDishes();
-        cancelEdit();
-        renderMenu();
-      }
-    }
-
-    function formatVND(amount) {
-      return Number(amount).toLocaleString("vi-VN") + " đ";
-    }
-
-    function handleFileUpload(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        uploadedBase64 = e.target.result;
-        document.getElementById("dishImageUrl").value = "";
-        updatePreview(uploadedBase64);
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function handleUrlPreview() {
-      const url = document.getElementById("dishImageUrl").value.trim();
-      if (url) {
-        uploadedBase64 = "";
-        updatePreview(url);
-      } else if (!uploadedBase64) {
-        document.getElementById("imgPreviewBox").innerHTML = "<span>Xem trước hình ảnh món ăn</span>";
-      }
-    }
-
-    function updatePreview(src) {
-      const box = document.getElementById("imgPreviewBox");
-      box.innerHTML = `<img src="${src}" alt="Preview" onerror="this.parentElement.innerHTML='<span>Không tải được ảnh xem trước</span>'" />`;
-    }
-
-    document.getElementById("dishForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      const editId = document.getElementById("editDishId").value;
-      const name = document.getElementById("dishName").value.trim();
-      const price = parseInt(document.getElementById("dishPrice").value, 10);
-      const tag = document.getElementById("dishTag").value.trim() || "Món ngon";
-      const urlInput = document.getElementById("dishImageUrl").value.trim();
-
-      if (!name || isNaN(price) || price <= 0) return;
-
-      let finalImg = uploadedBase64 || urlInput;
-      if (!finalImg) {
-        const shortLabel = name.split(" ").slice(0, 2).join(" ").toUpperCase();
-        finalImg = makeFoodIllustration(shortLabel, "#fff1e6", "#fde2e4", "#d94e1f");
-      }
-
-      if (editId) {
-        const idx = dishes.findIndex(d => d.id === editId);
-        if (idx !== -1) {
-          dishes[idx] = { ...dishes[idx], name, price, tag, image: finalImg };
-        }
-      } else {
-        dishes.push({
-          id: "d-" + Date.now(),
-          name,
-          price,
-          tag,
-          image: finalImg
-        });
-      }
-
-      saveDishes();
-      cancelEdit();
-      renderMenu();
-    });
-
-    function startEdit(id) {
-      const dish = dishes.find(d => d.id === id);
-      if (!dish) return;
-
-      document.getElementById("editDishId").value = dish.id;
-      document.getElementById("dishName").value = dish.name;
-      document.getElementById("dishPrice").value = dish.price;
-      document.getElementById("dishTag").value = dish.tag || "Món ngon";
-      document.getElementById("dishImageFile").value = "";
-
-      if (dish.image.startsWith("data:")) {
-        uploadedBase64 = dish.image;
-        document.getElementById("dishImageUrl").value = "";
-      } else {
-        uploadedBase64 = "";
-        document.getElementById("dishImageUrl").value = dish.image;
-      }
-      updatePreview(dish.image);
-
-      document.getElementById("formHeading").textContent = "Chỉnh Sửa Món";
-      const badge = document.getElementById("modeBadge");
-      badge.textContent = "Đang sửa";
-      badge.classList.add("editing");
-      document.getElementById("submitBtn").textContent = "Lưu thay đổi";
-      document.getElementById("cancelEditBtn").style.display = "inline-flex";
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function cancelEdit() {
-      document.getElementById("dishForm").reset();
-      document.getElementById("editDishId").value = "";
-      document.getElementById("dishTag").value = "Món ngon";
-      uploadedBase64 = "";
-      document.getElementById("imgPreviewBox").innerHTML = "<span>Xem trước hình ảnh món ăn</span>";
-
-      document.getElementById("formHeading").textContent = "Thêm Món Mới";
-      const badge = document.getElementById("modeBadge");
-      badge.textContent = "Chế độ thêm";
-      badge.classList.remove("editing");
-      document.getElementById("submitBtn").textContent = "+ Thêm vào thực đơn";
-      document.getElementById("cancelEditBtn").style.display = "none";
-    }
-
-    function deleteDish(id) {
-      if (!confirm("Bạn có chắc muốn xóa món này khỏi thực đơn?")) return;
-      dishes = dishes.filter(d => d.id !== id);
-      saveDishes();
-      if (document.getElementById("editDishId").value === id) {
-        cancelEdit();
-      }
-      renderMenu();
-    }
-
-    function getSortedDishes() {
-      const sortMode = document.getElementById("sortSelect").value;
-      const list = [...dishes];
-      if (sortMode === "PRICE_ASC") {
-        list.sort((a, b) => a.price - b.price);
-      } else if (sortMode === "PRICE_DESC") {
-        list.sort((a, b) => b.price - a.price);
-      }
-      return list;
-    }
-
-    function renderMenu() {
-      const grid = document.getElementById("menuGrid");
-      const list = getSortedDishes();
-      grid.innerHTML = "";
-
-      if (list.length === 0) {
-        grid.innerHTML = '<div class="empty-msg">Thực đơn đang trống. Hãy thêm món mới ở bảng bên trái!</div>';
-        return;
-      }
-
-      list.forEach(dish => {
-        const card = document.createElement("article");
-        card.className = "dish-card";
-        card.innerHTML = `
-          <div class="dish-thumb">
-            <img src="${dish.image}" alt="${escapeHtml(dish.name)}" />
-            <span class="dish-tag">${escapeHtml(dish.tag || "Món ngon")}</span>
-          </div>
-          <div class="dish-body">
-            <div>
-              <div class="dish-name">${escapeHtml(dish.name)}</div>
-              <div class="dish-price">${formatVND(dish.price)}</div>
+    <!-- GIAO DIỆN CHÍNH -->
+    <div id="app-screen" class="hidden">
+        <!-- Navbar -->
+        <header class="bg-white border-b sticky top-0 z-30 px-4 py-3 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 bg-amber-400 rounded-lg flex items-center justify-center text-white text-lg">
+                    <i class="fa-solid fa-lightbulb"></i>
+                </div>
+                <span class="font-bold text-xl hidden sm:inline">PyKeep</span>
             </div>
-            <div class="dish-actions">
-              <button class="btn btn-edit" onclick="startEdit('${dish.id}')">Sửa</button>
-              <button class="btn btn-delete" onclick="deleteDish('${dish.id}')">Xóa</button>
+
+            <!-- Tìm kiếm & Lọc ưu tiên -->
+            <div class="flex-1 max-w-2xl flex items-center gap-2">
+                <div class="relative flex-1">
+                    <i class="fa-solid fa-search absolute left-3 top-3 text-gray-400"></i>
+                    <input type="text" id="search-input" oninput="renderNotes()" placeholder="Tìm kiếm ghi chú, công việc..." class="w-full bg-gray-100 focus:bg-white border border-transparent focus:border-gray-300 rounded-lg pl-10 pr-4 py-2 outline-none transition">
+                </div>
+                <select id="filter-priority" onchange="renderNotes()" class="bg-gray-100 rounded-lg px-3 py-2 text-sm outline-none cursor-pointer">
+                    <option value="all">Tất cả ưu tiên</option>
+                    <option value="high">🔴 Ưu tiên Cao</option>
+                    <option value="medium">🟡 Trung bình</option>
+                    <option value="low">🟢 Thấp</option>
+                </select>
             </div>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
-    }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
+            <!-- User Info -->
+            <div class="flex items-center gap-3">
+                <span id="user-display" class="text-sm font-medium text-gray-600 hidden md:inline"></span>
+                <button onclick="logout()" class="text-sm bg-gray-100 hover:bg-red-50 hover:text-red-600 px-3 py-2 rounded-lg transition" title="Đăng xuất">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+            </div>
+        </header>
 
-    // Export clean high-res PNG using native HTML5 Canvas (works 100% offline, no external CDN needed)
-    async function exportMenuToPNG() {
-      const list = getSortedDishes();
-      if (list.length === 0) {
-        alert("Thực đơn chưa có món nào để xuất ảnh!");
-        return;
-      }
+        <!-- KHUNG TẠO GHI CHÚ MỚI -->
+        <main class="max-w-6xl mx-auto px-4 py-8">
+            <div id="creator-box" class="max-w-2xl mx-auto bg-white rounded-xl shadow-md border border-gray-200 p-4 mb-10 transition-colors">
+                <!-- Preview Ảnh -->
+                <div id="new-image-preview-wrap" class="hidden relative mb-3">
+                    <img id="new-image-preview" class="max-h-60 w-full object-cover rounded-lg">
+                    <button onclick="removeNewImage()" class="absolute top-2 right-2 bg-black/60 text-white w-7 h-7 rounded-full hover:bg-black">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
 
-      const cols = 3;
-      const rows = Math.ceil(list.length / cols);
-      const W = 1200;
-      const cardW = 345;
-      const cardH = 300;
-      const gapX = 32;
-      const gapY = 30;
-      const startX = 50;
-      const startY = 215;
-      const H = startY + rows * (cardH + gapY) + 55;
+                <input type="text" id="new-title" placeholder="Tiêu đề..." onfocus="expandCreator()" class="w-full font-semibold text-lg bg-transparent outline-none mb-2">
+                
+                <div id="creator-body" class="hidden space-y-3">
+                    <!-- Nội dung văn bản -->
+                    <textarea id="new-content" rows="2" placeholder="Tạo ghi chú..." class="w-full bg-transparent outline-none resize-none text-sm"></textarea>
 
-      const canvas = document.createElement("canvas");
-      canvas.width = W;
-      canvas.height = H;
-      const ctx = canvas.getContext("2d");
+                    <!-- Danh sách Task List -->
+                    <div id="new-tasks-section" class="hidden space-y-2 border-t pt-2">
+                        <div id="new-tasks-list" class="space-y-1.5"></div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-plus text-gray-400 text-xs"></i>
+                            <input type="text" id="new-task-input" onkeypress="if(event.key==='Enter') addNewTaskItem()" placeholder="Thêm mục công việc (nhấn Enter)..." class="flex-1 text-sm bg-transparent outline-none">
+                            <button onclick="addNewTaskItem()" class="text-xs bg-gray-200 hover:bg-gray-300 px-2 py-1 rounded">Thêm</button>
+                        </div>
+                    </div>
 
-      // Background
-      ctx.fillStyle = "#FFF8F0";
-      ctx.fillRect(0, 0, W, H);
+                    <!-- Metadata Badges (Nhắc nhở, Cộng tác viên, Ưu tiên) -->
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                        <!-- Chọn mức độ ưu tiên -->
+                        <select id="new-priority" class="border rounded-full px-2.5 py-1 bg-white/80 outline-none">
+                            <option value="low">🟢 Ưu tiên Thấp</option>
+                            <option value="medium" selected>🟡 Ưu tiên Trung bình</option>
+                            <option value="high">🔴 Ưu tiên Cao</option>
+                        </select>
 
-      // Header Banner
-      roundRect(ctx, 40, 35, W - 80, 150, 24, "#D94E1F");
-      ctx.fillStyle = "#FFFFFF";
-      ctx.font = "bold 38px Arial, sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText("THỰC ĐƠN CĂNG TIN HÔM NAY", W / 2, 98);
+                        <!-- Nhắc nhở -->
+                        <label class="flex items-center gap-1 border rounded-full px-2.5 py-1 bg-white/80 cursor-pointer">
+                            <i class="fa-regular fa-bell text-amber-600"></i>
+                            <input type="datetime-local" id="new-reminder" class="bg-transparent outline-none text-xs">
+                        </label>
 
-      ctx.fillStyle = "#FFE8D6";
-      ctx.font = "20px Arial, sans-serif";
-      ctx.fillText("Tươi ngon mỗi ngày • An toàn vệ sinh thực phẩm • Phục vụ tận tâm", W / 2, 145);
+                        <!-- Cộng tác viên -->
+                        <div class="flex items-center gap-1 border rounded-full px-2.5 py-1 bg-white/80">
+                            <i class="fa-solid fa-user-plus text-blue-600"></i>
+                            <input type="email" id="new-collab-input" onkeypress="if(event.key==='Enter') addNewCollab()" placeholder="Email cộng tác..." class="bg-transparent outline-none w-32">
+                            <button onclick="addNewCollab()" class="font-bold text-blue-600">+</button>
+                        </div>
+                    </div>
 
-      // Load images safely
-      const loadedImages = await Promise.all(list.map(d => loadImageSafe(d.image)));
+                    <!-- Danh sách cộng tác viên đã thêm -->
+                    <div id="new-collabs-list" class="flex flex-wrap gap-1.5"></div>
 
-      list.forEach((dish, idx) => {
-        const r = Math.floor(idx / cols);
-        const c = idx % cols;
-        const x = startX + c * (cardW + gapX);
-        const y = startY + r * (cardH + gapY);
+                    <!-- Thanh công cụ dưới cùng -->
+                    <div class="flex flex-wrap items-center justify-between pt-3 border-t gap-2">
+                        <div class="flex items-center gap-1.5">
+                            <!-- Nút bật/tắt Task List -->
+                            <button onclick="toggleNewTasks()" class="p-2 hover:bg-black/5 rounded-full text-gray-600" title="Danh sách công việc">
+                                <i class="fa-regular fa-square-check"></i>
+                            </button>
 
-        // Card Shadow & Body
-        roundRect(ctx, x + 4, y + 6, cardW, cardH, 18, "#EADBC8");
-        roundRect(ctx, x, y, cardW, cardH, 18, "#FFFFFF", "#F0DEC8", 2);
+                            <!-- Nút thêm ảnh -->
+                            <label class="p-2 hover:bg-black/5 rounded-full text-gray-600 cursor-pointer" title="Thêm hình ảnh">
+                                <i class="fa-regular fa-image"></i>
+                                <input type="file" accept="image/*" onchange="handleNewImage(event)" class="hidden">
+                            </label>
 
-        // Image Area
-        const imgX = x + 16;
-        const imgY = y + 16;
-        const imgW = cardW - 32;
-        const imgH = 160;
+                            <!-- Bảng chọn màu nền -->
+                            <div class="flex items-center gap-1 ml-2" id="new-color-palette"></div>
+                        </div>
 
-        ctx.save();
-        roundRectPath(ctx, imgX, imgY, imgW, imgH, 14);
-        ctx.clip();
-        const imgEl = loadedImages[idx];
-        if (imgEl) {
-          ctx.drawImage(imgEl, imgX, imgY, imgW, imgH);
-        } else {
-          ctx.fillStyle = "#FFF1E6";
-          ctx.fillRect(imgX, imgY, imgW, imgH);
+                        <div class="flex items-center gap-2">
+                            <button onclick="collapseCreator()" class="px-4 py-1.5 text-sm text-gray-600 hover:bg-black/5 rounded-lg">Đóng</button>
+                            <button onclick="saveNewNote()" class="px-5 py-1.5 text-sm bg-amber-500 hover:bg-amber-600 text-white font-medium rounded-lg shadow-sm">Lưu ghi chú</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LƯỚI HIỂN THỊ GHI CHÚ (HỖ TRỢ KÉO THẢ) -->
+            <p class="text-xs text-gray-400 mb-3 flex items-center gap-1">
+                <i class="fa-solid fa-grip-vertical"></i> Kéo thả các thẻ ghi chú để sắp xếp vị trí ưu tiên theo ý muốn
+            </p>
+            <div id="notes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+        </main>
+    </div>
+
+    <!-- MODAL CHỈNH SỬA GHI CHÚ -->
+    <div id="edit-modal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-40 p-4">
+        <div id="edit-modal-card" class="bg-white rounded-2xl max-w-xl w-full p-5 shadow-2xl max-h-[90vh] overflow-y-auto space-y-3">
+            <div id="edit-image-wrap" class="hidden relative">
+                <img id="edit-image-preview" class="max-h-64 w-full object-cover rounded-lg">
+                <button onclick="removeEditImage()" class="absolute top-2 right-2 bg-black/60 text-white w-7 h-7 rounded-full">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <input type="text" id="edit-title" placeholder="Tiêu đề" class="w-full font-bold text-xl bg-transparent outline-none">
+            <textarea id="edit-content" rows="3" placeholder="Nội dung ghi chú..." class="w-full bg-transparent outline-none resize-none text-sm"></textarea>
+
+            <!-- Edit Tasks -->
+            <div class="border-t pt-2 space-y-2">
+                <div class="text-xs font-semibold text-gray-500">Danh sách công việc:</div>
+                <div id="edit-tasks-list" class="space-y-1.5"></div>
+                <div class="flex items-center gap-2">
+                    <input type="text" id="edit-task-input" onkeypress="if(event.key==='Enter') addEditTaskItem()" placeholder="Thêm công việc mới..." class="flex-1 text-sm border-b bg-transparent py-1 outline-none">
+                    <button onclick="addEditTaskItem()" class="text-xs bg-black/10 px-2.5 py-1 rounded">Thêm</button>
+                </div>
+            </div>
+
+            <!-- Edit Metadata -->
+            <div class="flex flex-wrap gap-2 text-xs pt-2">
+                <select id="edit-priority" class="border rounded-full px-2.5 py-1 bg-white/80 outline-none">
+                    <option value="low">🟢 Ưu tiên Thấp</option>
+                    <option value="medium">🟡 Ưu tiên Trung bình</option>
+                    <option value="high">🔴 Ưu tiên Cao</option>
+                </select>
+
+                <label class="flex items-center gap-1 border rounded-full px-2.5 py-1 bg-white/80">
+                    <i class="fa-regular fa-bell text-amber-600"></i>
+                    <input type="datetime-local" id="edit-reminder" class="bg-transparent outline-none">
+                </label>
+
+                <div class="flex items-center gap-1 border rounded-full px-2.5 py-1 bg-white/80">
+                    <i class="fa-solid fa-user-plus text-blue-600"></i>
+                    <input type="email" id="edit-collab-input" onkeypress="if(event.key==='Enter') addEditCollab()" placeholder="Thêm cộng tác viên..." class="bg-transparent outline-none w-32">
+                    <button onclick="addEditCollab()" class="font-bold text-blue-600">+</button>
+                </div>
+            </div>
+
+            <div id="edit-collabs-list" class="flex flex-wrap gap-1.5"></div>
+
+            <!-- Footer Modal -->
+            <div class="flex flex-wrap items-center justify-between pt-3 border-t gap-2">
+                <div class="flex items-center gap-2">
+                    <label class="p-2 hover:bg-black/5 rounded-full cursor-pointer" title="Đổi ảnh">
+                        <i class="fa-regular fa-image"></i>
+                        <input type="file" accept="image/*" onchange="handleEditImage(event)" class="hidden">
+                    </label>
+                    <div class="flex items-center gap-1" id="edit-color-palette"></div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button onclick="closeEditModal()" class="px-4 py-1.5 text-sm hover:bg-black/5 rounded-lg">Hủy</button>
+                    <button onclick="submitEditNote()" class="px-5 py-1.5 text-sm bg-amber-500 hover:bg-amber-600 text-white font-medium rounded-lg">Cập nhật</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const BG_COLORS = ['#ffffff', '#fef08a', '#fed7aa', '#fecaca', '#bbf7d0', '#bfdbfe', '#e9d5ff', '#fbcfe8', '#e5e7eb'];
+        let authMode = 'login';
+        let allNotes = [];
+        let notifiedIds = new Set();
+
+        // State tạo mới
+        let newNoteState = { bg_color: '#ffffff', tasks: [], collaborators: [], image_data: '' };
+        // State chỉnh sửa
+        let editNoteState = null;
+
+        // --- KHỞI TẠO ---
+        window.onload = async () => {
+            initColorPalettes();
+            loadSavedCredentials();
+            initSortable();
+
+            // Xin quyền thông báo trình duyệt cho tính năng Remind me
+            if ("Notification" in window && Notification.permission !== "granted") {
+                Notification.requestPermission();
+            }
+
+            const res = await fetch('/api/me');
+            const data = await res.json();
+            if (data.user) {
+                showApp(data.user);
+            }
+
+            // Kiểm tra nhắc nhở mỗi 20 giây
+            setInterval(checkReminders, 20000);
+        };
+
+        // --- XỬ LÝ GHI NHỚ MẬT KHẨU VÀO LOCALSTORAGE ---
+        function loadSavedCredentials() {
+            const saved = localStorage.getItem('pykeep_saved_login');
+            if (saved) {
+                const { email, password } = JSON.parse(saved);
+                document.getElementById('auth-email').value = email || '';
+                document.getElementById('auth-password').value = password || '';
+                document.getElementById('remember-me').checked = true;
+            }
         }
-        ctx.restore();
 
-        // Tag Pill
-        roundRect(ctx, imgX + 10, imgY + 10, 96, 26, 10, "#D94E1F");
-        ctx.fillStyle = "#FFFFFF";
-        ctx.font = "bold 13px Arial, sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText(dish.tag || "Món ngon", imgX + 58, imgY + 27);
+        function switchAuthTab(mode) {
+            authMode = mode;
+            document.getElementById('auth-error').classList.add('hidden');
+            if (mode === 'login') {
+                document.getElementById('tab-login').className = 'flex-1 py-2 font-semibold border-b-2 border-amber-500 text-amber-600';
+                document.getElementById('tab-register').className = 'flex-1 py-2 font-semibold text-gray-500';
+                document.getElementById('name-field').classList.add('hidden');
+                document.getElementById('remember-box').classList.remove('hidden');
+                document.getElementById('auth-submit-btn').innerText = 'Đăng nhập';
+            } else {
+                document.getElementById('tab-register').className = 'flex-1 py-2 font-semibold border-b-2 border-amber-500 text-amber-600';
+                document.getElementById('tab-login').className = 'flex-1 py-2 font-semibold text-gray-500';
+                document.getElementById('name-field').classList.remove('hidden');
+                document.getElementById('remember-box').classList.add('hidden');
+                document.getElementById('auth-submit-btn').innerText = 'Tạo tài khoản';
+            }
+        }
 
-        // Dish Name & Price
-        ctx.textAlign = "left";
-        ctx.fillStyle = "#1F2937";
-        ctx.font = "bold 20px Arial, sans-serif";
-        ctx.fillText(truncateText(ctx, dish.name, cardW - 36), x + 20, y + 210);
+        async function handleAuth(e) {
+            e.preventDefault();
+            const email = document.getElementById('auth-email').value;
+            const password = document.getElementById('auth-password').value;
+            const name = document.getElementById('auth-name').value;
+            const remember = document.getElementById('remember-me').checked;
 
-        ctx.fillStyle = "#D94E1F";
-        ctx.font = "bold 24px Arial, sans-serif";
-        ctx.fillText(formatVND(dish.price), x + 20, y + 252);
-      });
+            const endpoint = authMode === 'login' ? '/api/login' : '/api/register';
+            const res = await fetch(endpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password, name })
+            });
+            const data = await res.json();
 
-      // Footer
-      ctx.textAlign = "center";
-      ctx.fillStyle = "#6B7280";
-      ctx.font = "17px Arial, sans-serif";
-      ctx.fillText("Căng Tin Trường Học • Chúc Quý Khách Ngon Miệng!", W / 2, H - 22);
+            if (!res.ok) {
+                const errEl = document.getElementById('auth-error');
+                errEl.innerText = data.error;
+                errEl.classList.remove('hidden');
+                return;
+            }
 
-      // Download PNG
-      const link = document.createElement("a");
-      link.download = "ThucDon_01.png";
-      link.href = canvas.toDataURL("image/png");
-      link.click();
-    }
+            // Lưu hoặc xóa mật khẩu khỏi localStorage
+            if (authMode === 'login') {
+                if (remember) {
+                    localStorage.setItem('pykeep_saved_login', JSON.stringify({ email, password }));
+                } else {
+                    localStorage.removeItem('pykeep_saved_login');
+                }
+            }
 
-    function loadImageSafe(src) {
-      return new Promise(resolve => {
-        const img = new Image();
-        img.crossOrigin = "anonymous";
-        img.onload = () => resolve(img);
-        img.onerror = () => resolve(null);
-        img.src = src;
-      });
-    }
+            showApp(data.user);
+        }
 
-    function roundRectPath(ctx, x, y, w, h, r) {
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.arcTo(x + w, y, x + w, y + h, r);
-      ctx.arcTo(x + w, y + h, x, y + h, r);
-      ctx.arcTo(x, y + h, x, y, r);
-      ctx.arcTo(x, y, x + w, y, r);
-      ctx.closePath();
-    }
+        function openGoogleMockModal() {
+            document.getElementById('google-modal').classList.replace('hidden', 'flex');
+        }
+        function closeGoogleMockModal() {
+            document.getElementById('google-modal').classList.replace('flex', 'hidden');
+        }
+        async function submitGoogleLogin() {
+            const email = document.getElementById('google-email-input').value.trim();
+            const name = document.getElementById('google-name-input').value.trim() || email.split('@')[0];
+            if (!email) return alert("Vui lòng nhập email Google");
 
-    function roundRect(ctx, x, y, w, h, r, fill, stroke = null, lineWidth = 1) {
-      roundRectPath(ctx, x, y, w, h, r);
-      if (fill) {
-        ctx.fillStyle = fill;
-        ctx.fill();
-      }
-      if (stroke) {
-        ctx.lineWidth = lineWidth;
-        ctx.strokeStyle = stroke;
-        ctx.stroke();
-      }
-    }
+            const res = await fetch('/api/google-login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, name })
+            });
+            const data = await res.json();
+            if (res.ok) {
+                closeGoogleMockModal();
+                showApp(data.user);
+            }
+        }
 
-    function truncateText(ctx, text, maxW) {
-      if (ctx.measureText(text).width <= maxW) return text;
-      let t = text;
-      while (t.length > 0 && ctx.measureText(t + "...").width > maxW) {
-        t = t.slice(0, -1);
-      }
-      return t + "...";
-    }
+        async function logout() {
+            await fetch('/api/logout', { method: 'POST' });
+            document.getElementById('app-screen').classList.add('hidden');
+            document.getElementById('auth-screen').classList.remove('hidden');
+        }
 
-    renderMenu();
-  </script>
+        function showApp(user) {
+            document.getElementById('auth-screen').classList.add('hidden');
+            document.getElementById('app-screen').classList.remove('hidden');
+            document.getElementById('user-display').innerText = `${user.name} (${user.email})`;
+            fetchNotes();
+        }
+
+        // --- BẢNG MÀU NỀN ---
+        function initColorPalettes() {
+            const newPal = document.getElementById('new-color-palette');
+            const editPal = document.getElementById('edit-color-palette');
+
+            BG_COLORS.forEach(color => {
+                const btn1 = document.createElement('button');
+                btn1.type = 'button';
+                btn1.className = 'w-5 h-5 rounded-full border border-gray-300 hover:scale-110 transition';
+                btn1.style.backgroundColor = color;
+                btn1.onclick = () => {
+                    newNoteState.bg_color = color;
+                    document.getElementById('creator-box').style.backgroundColor = color;
+                };
+                newPal.appendChild(btn1);
+
+                const btn2 = btn1.cloneNode();
+                btn2.onclick = () => {
+                    editNoteState.bg_color = color;
+                    document.getElementById('edit-modal-card').style.backgroundColor = color;
+                };
+                editPal.appendChild(btn2);
+            });
+        }
+
+        // --- TẠO GHI CHÚ MỚI ---
+        function expandCreator() {
+            document.getElementById('creator-body').classList.remove('hidden');
+        }
+
+        function collapseCreator() {
+            document.getElementById('creator-body').classList.add('hidden');
+            document.getElementById('new-tasks-section').classList.add('hidden');
+            document.getElementById('new-title').value = '';
+            document.getElementById('new-content').value = '';
+            document.getElementById('new-reminder').value = '';
+            document.getElementById('new-priority').value = 'medium';
+            document.getElementById('creator-box').style.backgroundColor = '#ffffff';
+            removeNewImage();
+            newNoteState = { bg_color: '#ffffff', tasks: [], collaborators: [], image_data: '' };
+            renderNewTasks();
+            renderNewCollabs();
+        }
+
+        function toggleNewTasks() {
+            document.getElementById('new-tasks-section').classList.toggle('hidden');
+        }
+
+        function addNewTaskItem() {
+            const input = document.getElementById('new-task-input');
+            if (!input.value.trim()) return;
+            newNoteState.tasks.push({ text: input.value.trim(), done: false });
+            input.value = '';
+            renderNewTasks();
+        }
+
+        function renderNewTasks() {
+            const list = document.getElementById('new-tasks-list');
+            list.innerHTML = newNoteState.tasks.map((t, idx) => `
+                <div class="flex items-center justify-between text-sm bg-black/5 px-2.5 py-1 rounded">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" ${t.done ? 'checked' : ''} onchange="newNoteState.tasks[${idx}].done = this.checked">
+                        <span class="${t.done ? 'line-through text-gray-400' : ''}">${t.text}</span>
+                    </label>
+                    <button onclick="newNoteState.tasks.splice(${idx}, 1); renderNewTasks();" class="text-gray-400 hover:text-red-500">&times;</button>
+                </div>
+            `).join('');
+        }
+
+        function addNewCollab() {
+            const input = document.getElementById('new-collab-input');
+            const email = input.value.trim().toLowerCase();
+            if (!email || newNoteState.collaborators.includes(email)) return;
+            newNoteState.collaborators.push(email);
+            input.value = '';
+            renderNewCollabs();
+        }
+
+        function renderNewCollabs() {
+            document.getElementById('new-collabs-list').innerHTML = newNoteState.collaborators.map((email, idx) => `
+                <span class="inline-flex items-center gap-1 bg-blue-100 text-blue-800 text-xs px-2 py-0.5 rounded-full">
+                    <i class="fa-solid fa-user text-[10px]"></i> ${email}
+                    <button onclick="newNoteState.collaborators.splice(${idx}, 1); renderNewCollabs();" class="ml-1 font-bold">&times;</button>
+                </span>
+            `).join('');
+        }
+
+        function handleNewImage(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                newNoteState.image_data = reader.result;
+                document.getElementById('new-image-preview').src = reader.result;
+                document.getElementById('new-image-preview-wrap').classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeNewImage() {
+            newNoteState.image_data = '';
+            document.getElementById('new-image-preview-wrap').classList.add('hidden');
+        }
+
+        async function saveNewNote() {
+            const payload = {
+                title: document.getElementById('new-title').value,
+                content: document.getElementById('new-content').value,
+                priority: document.getElementById('new-priority').value,
+                reminder: document.getElementById('new-reminder').value,
+                ...newNoteState
+            };
+
+            if (!payload.title && !payload.content && payload.tasks.length === 0 && !payload.image_data) {
+                return collapseCreator();
+            }
+
+            await fetch('/api/notes', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            collapseCreator();
+            fetchNotes();
+        }
+
+        // --- HIỂN THỊ & LỌC GHI CHÚ ---
+        async function fetchNotes() {
+            const res = await fetch('/api/notes');
+            if (res.ok) {
+                const data = await res.json();
+                allNotes = data.notes;
+                renderNotes();
+            }
+        }
+
+        function renderNotes() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            const priorityFilter = document.getElementById('filter-priority').value;
+            const grid = document.getElementById('notes-grid');
+
+            const filtered = allNotes.filter(n => {
+                const matchPriority = priorityFilter === 'all' || n.priority === priorityFilter;
+                const matchText = (n.title || '').toLowerCase().includes(query) ||
+                                  (n.content || '').toLowerCase().includes(query) ||
+                                  n.tasks.some(t => t.text.toLowerCase().includes(query));
+                return matchPriority && matchText;
+            });
+
+            const priorityBadge = {
+                high: '<span class="bg-red-100 text-red-700 text-[11px] font-semibold px-2 py-0.5 rounded-full">🔴 Cao</span>',
+                medium: '<span class="bg-amber-100 text-amber-800 text-[11px] font-semibold px-2 py-0.5 rounded-full">🟡 Trung bình</span>',
+                low: '<span class="bg-emerald-100 text-emerald-700 text-[11px] font-semibold px-2 py-0.5 rounded-full">🟢 Thấp</span>'
+            };
+
+            grid.innerHTML = filtered.map(note => `
+                <div data-id="${note.id}" style="background-color: ${note.bg_color}" class="note-card rounded-xl border border-gray-200/80 p-4 flex flex-col justify-between cursor-grab active:cursor-grabbing relative group">
+                    <div>
+                        ${note.image_data ? `<img src="${note.image_data}" class="w-full max-h-44 object-cover rounded-lg mb-3">` : ''}
+                        
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <h3 class="font-bold text-base leading-snug break-words">${note.title || ''}</h3>
+                            ${priorityBadge[note.priority] || ''}
+                        </div>
+
+                        ${note.content ? `<p class="text-sm text-gray-700 whitespace-pre-line mb-3 break-words">${note.content}</p>` : ''}
+
+                        <!-- Task list trực tiếp trên thẻ -->
+                        ${note.tasks.length > 0 ? `
+                            <div class="space-y-1.5 mb-3 border-t border-black/5 pt-2">
+                                ${note.tasks.map((t, idx) => `
+                                    <label class="flex items-start gap-2 text-sm cursor-pointer" onclick="event.stopPropagation()">
+                                        <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleCardTask(${note.id}, ${idx}, this.checked)" class="mt-1 rounded">
+                                        <span class="${t.done ? 'line-through text-gray-400' : 'text-gray-800'}">${t.text}</span>
+                                    </label>
+                                `).join('')}
+                            </div>
+                        ` : ''}
+                    </div>
+
+                    <!-- Badges chân thẻ -->
+                    <div class="pt-2 space-y-2">
+                        <div class="flex flex-wrap gap-1.5">
+                            ${note.reminder ? `
+                                <span class="inline-flex items-center gap-1 bg-black/5 text-gray-700 text-[11px] px-2 py-0.5 rounded-full">
+                                    <i class="fa-regular fa-clock text-amber-600"></i> ${note.reminder.replace('T', ' ')}
+                                </span>
+                            ` : ''}
+                            ${note.collaborators.map(c => `
+                                <span class="inline-flex items-center gap-1 bg-blue-500/10 text-blue-800 text-[11px] px-2 py-0.5 rounded-full" title="Cộng tác viên: ${c}">
+                                    <i class="fa-solid fa-user-group text-[9px]"></i> ${c.split('@')[0]}
+                                </span>
+                            `).join('')}
+                        </div>
+
+                        <div class="flex items-center justify-between pt-2 border-t border-black/5 opacity-80 group-hover:opacity-100">
+                            <span class="text-[10px] text-gray-400">${note.created_at || ''}</span>
+                            <div class="flex items-center gap-1">
+                                <button onclick="openEditModal(${note.id})" class="p-1.5 hover:bg-black/10 rounded-full text-gray-600" title="Chỉnh sửa">
+                                    <i class="fa-solid fa-pen text-xs"></i>
+                                </button>
+                                <button onclick="deleteNote(${note.id})" class="p-1.5 hover:bg-red-100 hover:text-red-600 rounded-full text-gray-600" title="Xóa">
+                                    <i class="fa-solid fa-trash text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Tick task trực tiếp ngoài màn hình chính
+        async function toggleCardTask(noteId, taskIdx, isDone) {
+            const note = allNotes.find(n => n.id === noteId);
+            if (!note) return;
+            note.tasks[taskIdx].done = isDone;
+            await fetch(`/api/notes/${noteId}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(note)
+            });
+            renderNotes();
+        }
+
+        async function deleteNote(id) {
+            if (!confirm('Bạn có chắc muốn xóa ghi chú này?')) return;
+            await fetch(`/api/notes/${id}`, { method: 'DELETE' });
+            fetchNotes();
+        }
+
+        // --- KÉO THẢ SẮP XẾP VỊ TRÍ (SORTABLEJS) ---
+        function initSortable() {
+            const grid = document.getElementById('notes-grid');
+            new Sortable(grid, {
+                animation: 150,
+                ghostClass: 'sortable-ghost',
+                onEnd: async () => {
+                    const order = Array.from(grid.children).map(el => parseInt(el.dataset.id));
+                    await fetch('/api/notes/reorder', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ order })
+                    });
+                }
+            });
+        }
+
+        // --- CHỈNH SỬA GHI CHÚ ---
+        function openEditModal(id) {
+            const note = allNotes.find(n => n.id === id);
+            if (!note) return;
+            editNoteState = JSON.parse(JSON.stringify(note));
+
+            document.getElementById('edit-modal-card').style.backgroundColor = editNoteState.bg_color;
+            document.getElementById('edit-title').value = editNoteState.title || '';
+            document.getElementById('edit-content').value = editNoteState.content || '';
+            document.getElementById('edit-priority').value = editNoteState.priority || 'medium';
+            document.getElementById('edit-reminder').value = editNoteState.reminder || '';
+
+            if (editNoteState.image_data) {
+                document.getElementById('edit-image-preview').src = editNoteState.image_data;
+                document.getElementById('edit-image-wrap').classList.remove('hidden');
+            } else {
+                document.getElementById('edit-image-wrap').classList.add('hidden');
+            }
+
+            renderEditTasks();
+            renderEditCollabs();
+            document.getElementById('edit-modal').classList.replace('hidden', 'flex');
+        }
+
+        function closeEditModal() {
+            document.getElementById('edit-modal').classList.replace('flex', 'hidden');
+            editNoteState = null;
+        }
+
+        function renderEditTasks() {
+            document.getElementById('edit-tasks-list').innerHTML = editNoteState.tasks.map((t, idx) => `
+                <div class="flex items-center justify-between text-sm bg-black/5 px-2.5 py-1 rounded">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" ${t.done ? 'checked' : ''} onchange="editNoteState.tasks[${idx}].done = this.checked">
+                        <span class="${t.done ? 'line-through text-gray-400' : ''}">${t.text}</span>
+                    </label>
+                    <button onclick="editNoteState.tasks.splice(${idx}, 1); renderEditTasks();" class="text-gray-400 hover:text-red-500">&times;</button>
+                </div>
+            `).join('');
+        }
+
+        function addEditTaskItem() {
+            const input = document.getElementById('edit-task-input');
+            if (!input.value.trim()) return;
+            editNoteState.tasks.push({ text: input.value.trim(), done: false });
+            input.value = '';
+            renderEditTasks();
+        }
+
+        function renderEditCollabs() {
+            document.getElementById('edit-collabs-list').innerHTML = editNoteState.collaborators.map((email, idx) => `
+                <span class="inline-flex items-center gap-1 bg-blue-100 text-blue-800 text-xs px-2 py-0.5 rounded-full">
+                    ${email}
+                    <button onclick="editNoteState.collaborators.splice(${idx}, 1); renderEditCollabs();" class="ml-1 font-bold">&times;</button>
+                </span>
+            `).join('');
+        }
+
+        function addEditCollab() {
+            const input = document.getElementById('edit-collab-input');
+            const email = input.value.trim().toLowerCase();
+            if (!email || editNoteState.collaborators.includes(email)) return;
+            editNoteState.collaborators.push(email);
+            input.value = '';
+            renderEditCollabs();
+        }
+
+        function handleEditImage(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                editNoteState.image_data = reader.result;
+                document.getElementById('edit-image-preview').src = reader.result;
+                document.getElementById('edit-image-wrap').classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeEditImage() {
+            editNoteState.image_data = '';
+            document.getElementById('edit-image-wrap').classList.add('hidden');
+        }
+
+        async function submitEditNote() {
+            editNoteState.title = document.getElementById('edit-title').value;
+            editNoteState.content = document.getElementById('edit-content').value;
+            editNoteState.priority = document.getElementById('edit-priority').value;
+            editNoteState.reminder = document.getElementById('edit-reminder').value;
+
+            await fetch(`/api/notes/${editNoteState.id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(editNoteState)
+            });
+            closeEditModal();
+            fetchNotes();
+        }
+
+        // --- HỆ THỐNG NHẮC NHỞ (REMIND ME) ---
+        function checkReminders() {
+            const now = new Date();
+            allNotes.forEach(note => {
+                if (!note.reminder || notifiedIds.has(note.id)) return;
+                const remindTime = new Date(note.reminder);
+                if (now >= remindTime && (now - remindTime) < 60000) {
+                    notifiedIds.add(note.id);
+                    const msg = `Nhắc nhở: ${note.title || 'Ghi chú không tiêu đề'}`;
+                    if ("Notification" in window && Notification.permission === "granted") {
+                        new Notification("PyKeep Reminder", { body: msg });
+                    } else {
+                        alert(msg);
+                    }
+                }
+            });
+        }
+    </script>
 </body>
 </html>
